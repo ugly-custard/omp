@@ -1,0 +1,187 @@
+providers:
+  laya:
+    baseUrl: https://laya.crypt.uglycustard.tech
+    apiKey: LAYA_API_KEY
+    api: typesafe
+    models:
+      - id: typed-decisions
+        name: Laya typed-decisions
+        api: typesafe
+        contextWindow: 1024
+        cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
+  freetheai:
+    name: Free the AI
+    baseUrl: https://api.freetheai.xyz/v1
+    apiKey: SECRETS_TO_AI_API_KEY
+    api: openai-completions
+    discovery:
+      type: openai-models-list
+  orcarouter:
+    baseUrl: https://api.orcarouter.ai/v1
+    api: openai-completions
+    apiKey: ORCAROUTER_API_KEY
+    authHeader: true
+    models:
+      - id: deepseek/deepseek-v4-flash-free
+        name: DeepSeek V4 Flash (free)
+        api: openai-completions
+        contextWindow: 1000000
+        maxTokens: 128000
+        reasoning: true
+        input: ["text"]
+        supportsTools: true
+      - id: tencent/hy3-free
+        name: Tencent Hy3 (free)
+        api: openai-completions
+        contextWindow: 262144
+        maxTokens: 128000
+        reasoning: true
+        input: ["text"]
+        supportsTools: true
+      - id: orcarouter/free
+        name: Orcarouter Free
+        api: openai-completions
+        contextWindow: 65536
+        maxTokens: 32768
+        reasoning: true
+        input: ["text"]
+        supportsTools: true
+      - id: tencent/hy4-preview-free
+        name: Tencent Hy4 Preview (free)
+        api: openai-completions
+        contextWindow: 1000000
+        maxTokens: 64000
+        reasoning: true
+        input: ["text"]
+        supportsTools: true
+      - id: z-ai/glm-5.3-flash-free
+        name: Z-AI GLM 5.3 Flash (free)
+        api: openai-completions
+        contextWindow: 1000000
+        maxTokens: 128000
+        reasoning: true
+        input: ["text", "image"]
+        supportsTools: true
+  kilo-free:
+    baseUrl: https://api.kilo.ai/api/openrouter/v1
+    api: openai-completions
+    apiKey: anonymous
+    authHeader: true
+    headers:
+      User-Agent: "opencode-kilo-provider"
+      X-KILOCODE-EDITORNAME: "Kilo CLI"
+      HTTP-Referer: "https://kilo.ai/"
+      X-Title: "Kilo Gateway"
+    models:
+      - id: "cohere/north-mini-code:free"
+        name: "Cohere: North Mini Code (free)"
+        api: openai-completions
+        contextWindow: 256000
+        maxTokens: 64000
+        reasoning: true
+        input: ["text"]
+        supportsTools: true
+      - id: "dots-studio/dots-3-note-preview:free"
+        name: "Dots Studio: Dots3-Note Preview (free)"
+        api: openai-completions
+        contextWindow: 512000
+        maxTokens: 460800
+        reasoning: true
+        input: ["text", "image"]
+        supportsTools: true
+      - id: kilo-auto/free
+        name: Auto Free
+        api: openai-completions
+        contextWindow: 256000
+        maxTokens: 10000
+        reasoning: true
+        input: ["text"]
+        supportsTools: true
+      - id: "liquid/lfm-2.5-2.6b:free"
+        name: "LiquidAI: LFM2.5-2.6B (free)"
+        api: openai-completions
+        contextWindow: 65536
+        maxTokens: 8192
+        reasoning: true
+        input: ["text"]
+        supportsTools: true
+      - id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+        name: "NVIDIA: Nemotron 3 Nano Omni (free)"
+        api: openai-completions
+        contextWindow: 256000
+        maxTokens: 65536
+        reasoning: true
+        input: ["text", "image"]
+        supportsTools: true
+      - id: "nvidia/nemotron-3-super-120b-a12b:free"
+        name: "NVIDIA: Nemotron 3 Super (free)"
+        api: openai-completions
+        contextWindow: 262144
+        maxTokens: 235929
+        reasoning: true
+        input: ["text"]
+        supportsTools: true
+      - id: "nvidia/nemotron-3-ultra-550b-a55b:free"
+        name: "NVIDIA: Nemotron 3 Ultra (free)"
+        api: openai-completions
+        contextWindow: 1000000
+        maxTokens: 65536
+        reasoning: true
+        input: ["text"]
+        supportsTools: true
+      - id: "nvidia/nemotron-3.5-content-safety:free"
+        name: "NVIDIA: Nemotron 3.5 Content Safety (free)"
+        api: openai-completions
+        contextWindow: 128000
+        maxTokens: 8192
+        reasoning: true
+        input: ["text", "image"]
+        supportsTools: false
+      - id: "nvidia/nemotron-3.5-lightning:free"
+        name: "NVIDIA: Nemotron 3.5 Lightning (free)"
+        api: openai-completions
+        contextWindow: 1000000
+        maxTokens: 65536
+        reasoning: true
+        input: ["text"]
+        supportsTools: true
+      - id: openrouter/free
+        name: OpenRouter Free Models Router
+        api: openai-completions
+        contextWindow: 200000
+        maxTokens: 40000
+        reasoning: true
+        input: ["text", "image"]
+        supportsTools: true
+      - id: "poolside/laguna-s-2.1:free"
+        name: "Poolside: Laguna S 2.1 (free)"
+        api: openai-completions
+        contextWindow: 262144
+        maxTokens: 32768
+        reasoning: true
+        input: ["text"]
+        supportsTools: true
+      - id: "poolside/laguna-xs-2.1:free"
+        name: "Poolside: Laguna XS 2.1 (free)"
+        api: openai-completions
+        contextWindow: 262144
+        maxTokens: 32768
+        reasoning: true
+        input: ["text"]
+        supportsTools: true
+      - id: "stepfun/step-3.7-flash:free"
+        name: "StepFun: Step 3.7 Flash (free)"
+        api: openai-completions
+        contextWindow: 262144
+        maxTokens: 262144
+        reasoning: true
+        input: ["text", "image"]
+        supportsTools: true
+      - id: "qwen/qwen3.8-27b:free"
+        name: "Qwen: Qwen3.8 27B (free)"
+        api: openai-completions
+        contextWindow: 262144
+        maxTokens: 235929
+        reasoning: true
+        input: ["text", "image"]
+        supportsTools: true

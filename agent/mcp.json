@@ -1,0 +1,73 @@
+{
+  "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
+  "mcpServers": {
+    "context7": {
+      "enabled": true,
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "ghgrep": {
+      "enabled": true,
+      "type": "http",
+      "url": "https://mcp.grep.app"
+    },
+    "sequential-thinking": {
+      "enabled": true,
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+    },
+    "playwright": {
+      "enabled": false,
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--headless"]
+    },
+    "stitch": {
+      "enabled": true,
+      "type": "http",
+      "url": "https://stitch.googleapis.com/mcp",
+      "headers": {
+        "X-Goog-Api-Key": "${STITCH_API_KEY}"
+      }
+    },
+    "axiom": {
+      "enabled": true,
+      "type": "http",
+      "url": "https://mcp.axiom.co/mcp"
+    },
+    "mongodb-flobridge": {
+      "enabled": true,
+      "command": "npx",
+      "args": ["-y", "mongodb-mcp-server@latest", "--readOnly"],
+      "env": {
+        "MDB_MCP_CONNECTION_STRING": "${PROD_MONGODB_URI}"
+      }
+    },
+    "clickhouse-flobridge": {
+      "enabled": false,
+      "command": "/usr/bin/uv",
+      "args": [
+        "run",
+        "--with",
+        "mcp-clickhouse",
+        "--python",
+        "3.10",
+        "mcp-clickhouse"
+      ],
+      "env": {
+        "CLICKHOUSE_HOST": "${CLICKHOUSE_HOST}",
+        "CLICKHOUSE_PORT": "${CLICKHOUSE_PORT}",
+        "CLICKHOUSE_DATABASE": "${CLICKHOUSE_DATABASE}",
+        "CLICKHOUSE_USER": "${CLICKHOUSE_USER}",
+        "CLICKHOUSE_PASSWORD": "${CLICKHOUSE_PASSWORD}",
+        "CLICKHOUSE_SECURE": "true",
+        "CLICKHOUSE_VERIFY": "true"
+      }
+    },
+    "colab": {
+      "command": "uvx",
+      "args": ["git+https://github.com/googlecolab/colab-mcp"],
+      "timeout": 30000,
+      "enabled": false
+    }
+  }
+}

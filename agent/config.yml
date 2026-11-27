@@ -1,0 +1,90 @@
+setupVersion: 3
+tools:
+  approvalMode: write
+  approval:
+    bash: allow
+    eval: allow
+    debug: allow
+    vibe_spawn: allow
+    vibe_send: allow
+bash:
+  enabled: true
+checkpoint:
+  enabled: true
+edit:
+  modelVariants:
+    opencode-zen-lite/: sloppy
+github:
+  enabled: true
+secrets:
+  enabled: true
+security:
+  enabled: true
+autolearn:
+  enabled: true
+browser:
+  relay: true
+tui:
+  textSizing: true
+display:
+  showTurnTime: true
+  showTokenUsage: true
+  cacheMissMarker: true
+composer:
+  shape: box
+statusLine:
+  preset: custom
+  showHookStatus: false
+  leftSegments:
+    [
+      status,
+      pi,
+      vim,
+      model,
+      mode,
+      collab,
+      stream,
+      path,
+      git,
+      pr,
+      context_pct,
+      cost,
+    ]
+  rightSegments: [session_name]
+  separator: powerline-thin
+  segmentOptions:
+    model: { showThinkingLevel: true }
+    path: { abbreviate: true, maxLength: 40, stripWorkPrefix: true }
+    git:
+      {
+        showBranch: true,
+        showStaged: true,
+        showUnstaged: true,
+        showUntracked: true,
+      }
+symbolPreset: nerd
+hideThinkingBlock: false
+defaultThinkingLevel: auto
+modelRoles:
+  judge: opencode-zen-judge/jev-1.13-free
+  default: anthropic/claude-opus-5-5
+retry:
+  fallbackChains:
+    judge:
+      - laya/typed-decisions
+memory:
+  backend: mnemopi
+  mnemopiScoping: per-project-tagged
+  mnemopiEnhancedRecall: true
+skills:
+  customDirectories:
+    - ~/.config/omp/agent/skills/emil-skills
+    - ~/.config/omp/agent/skills/matt-skills
+extensionHandlers:
+  toolCallTimeoutMs: 3600000
+disabledExtensions:
+  - extension-module:omp-zcode-provider
+update:
+  auto: true
+claudeResets:
+  autoRedeem5h: "yes"

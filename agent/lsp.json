@@ -1,0 +1,43 @@
+{
+  "servers": {
+    "typescript-language-server": {
+      "args": ["--stdio"],
+      "settings": {
+        "typescript": {
+          "inlayHints": {
+            "parameterNames": { "enabled": "all" },
+            "parameterTypes": { "enabled": true },
+            "variableTypes": { "enabled": true },
+            "propertyDeclarationTypes": { "enabled": true },
+            "functionLikeReturnTypes": { "enabled": true },
+            "enumMemberValues": { "enabled": true }
+          }
+        },
+        "javascript": {
+          "inlayHints": {
+            "parameterNames": { "enabled": "all" },
+            "parameterTypes": { "enabled": true },
+            "variableTypes": { "enabled": true },
+            "propertyDeclarationTypes": { "enabled": true },
+            "functionLikeReturnTypes": { "enabled": true },
+            "enumMemberValues": { "enabled": true }
+          }
+        }
+      }
+    },
+    "tailwindcss": {
+      "settings": {
+        "tailwindCSS": {
+          "includeLanguages": {
+            "typescript": "javascript",
+            "typescriptreact": "javascript"
+          },
+          "experimental": {
+            "classRegex": ["cn\\(([^)]*)\\)"]
+          }
+        }
+      }
+    }
+  },
+  "idleTimeoutMs": 300000
+}

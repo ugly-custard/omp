@@ -1,0 +1,18 @@
+# credentials
+.env
+*.env
+
+# machine state, caches, generated
+cache/
+agent/cache/
+agent/sessions/
+agent/predict/
+agent/*.db
+agent/*.db-*
+agent/config.yml.lock
+agent/codex-client-version.json
+browser-relay/
+run/
+install-id
+*.log
+**/node_modules/
