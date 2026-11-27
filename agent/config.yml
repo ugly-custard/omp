@@ -36,32 +36,33 @@ statusLine:
   preset: custom
   showHookStatus: false
   leftSegments:
-    [
-      status,
-      pi,
-      vim,
-      model,
-      mode,
-      collab,
-      stream,
-      path,
-      git,
-      pr,
-      context_pct,
-      cost,
-    ]
-  rightSegments: [session_name]
+    - status
+    - pi
+    - vim
+    - model
+    - mode
+    - collab
+    - stream
+    - path
+    - git
+    - pr
+    - context_pct
+    - cost
+  rightSegments:
+    - session_name
   separator: powerline-thin
   segmentOptions:
-    model: { showThinkingLevel: true }
-    path: { abbreviate: true, maxLength: 40, stripWorkPrefix: true }
+    model:
+      showThinkingLevel: true
+    path:
+      abbreviate: true
+      maxLength: 40
+      stripWorkPrefix: true
     git:
-      {
-        showBranch: true,
-        showStaged: true,
-        showUnstaged: true,
-        showUntracked: true,
-      }
+      showBranch: true
+      showStaged: true
+      showUnstaged: true
+      showUntracked: true
 symbolPreset: nerd
 hideThinkingBlock: false
 defaultThinkingLevel: auto
@@ -88,3 +89,5 @@ update:
   auto: true
 claudeResets:
   autoRedeem5h: "yes"
+dev:
+  autoqaConsent: granted
