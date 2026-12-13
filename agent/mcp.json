@@ -68,6 +68,15 @@
       "args": ["git+https://github.com/googlecolab/colab-mcp"],
       "timeout": 30000,
       "enabled": false
+    },
+    "rea": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "rea-agents@7.1.0", "mcp"],
+      "env": {
+        "GHIDRA_INSTALL_DIR": "/opt/ghidra",
+        "JAVA_HOME": "/usr/lib/jvm/java-27-openjdk"
+      }
     }
   }
 }

@@ -15,7 +15,7 @@ My desktop dotfiles are at [ugly-custard/dots](https://github.com/ugly-custard/d
 | `agent/permission-gate.json` | policy for the permission-gate extension |
 | `agent/AGENTS.md` | instructions loaded into every session |
 | `agent/rules/` | rules loaded when their topic comes up |
-| `agent/skills/` | skills, from [emilkowalski/skill](https://github.com/emilkowalski/skill) and [mattpocock/skills](https://github.com/mattpocock/skills) |
+| `agent/skills/` | skills, from [emilkowalski/skill](https://github.com/emilkowalski/skill) and [mattpocock/skills](https://github.com/mattpocock/skills), plus REA's |
 | `agent/extensions/` | local extensions, below |
 
 ### Extensions
@@ -40,6 +40,12 @@ omp reads the config dir from the environment, so export these (e.g. in `~/.zshe
 export PI_CONFIG_DIR=.config/omp
 export PI_CODING_AGENT_DIR="$HOME/.config/omp/agent"
 ```
+
+### REA
+
+[REA](https://github.com/morluto/rea) is registered in `mcp.json`; needs a local Ghidra and JDK — point `GHIDRA_INSTALL_DIR`/`JAVA_HOME` in its `env` at yours. Doctor's `config_drift` on the pinned-`npx` registration is expected; ignore it.
+
+Upgrade: bump the pin in `mcp.json` and refresh the vendored skill from the same release, together.
 
 ### Secrets
 
