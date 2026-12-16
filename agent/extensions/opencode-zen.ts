@@ -6,6 +6,7 @@ import type { ExtensionAPI, ProviderModelConfig } from "@oh-my-pi/pi-coding-agen
 const PROVIDER = "opencode-zen-lite"
 const OPENAI_ROUTE = "https://opencode.ai/inference/openai/v1"
 const ZERO_COST = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
+const positive = (n?: number | null) => (n && n > 0 ? n : undefined)
 
 // Free quota is billed per session id, and the gate only accepts OpenCode's descending id format:
 // 48-bit inverted (ms * 4096 + counter 1) in hex, then 14 random chars. One id per omp process,
@@ -50,6 +51,8 @@ async function fetchFreeModels(): Promise<ProviderModelConfig[]> {
     const free = m.cost?.text?.input?.price === 0 && m.cost.text.output?.price === 0
     const api = wireApi(m)
     if (!free || !api || (m.type ?? "chat") !== "chat") return []
+    const contextWindow = m.limit?.context ?? 128_000
+    const maxTokens = Math.min(positive(m.limit?.output) ?? 32_768, contextWindow)
     return [{
       id: m.id,
       name: m.name ?? m.id,
@@ -57,8 +60,8 @@ async function fetchFreeModels(): Promise<ProviderModelConfig[]> {
       reasoning: m.capabilities?.reasoning?.supported ?? true,
       input: m.modalities?.input?.some((t) => t.startsWith("image")) ? ["text", "image"] : ["text"],
       cost: ZERO_COST,
-      contextWindow: m.limit?.context ?? 128_000,
-      maxTokens: m.limit?.output ?? 32_000,
+      contextWindow,
+      maxTokens,
     }]
   })
 }
